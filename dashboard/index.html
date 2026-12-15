@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>붕붕카 · 차량 모니터</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="38" height="34" viewBox="0 0 38 34" fill="#295bff">
+            <path
+              d="M10 4h8L8 30H0zm11 0h8L19 30h-8zm11 0h6l-4 10h-6zm-7 17h7l-4 9h-7z"
+            /></svg
+          >붕붕카
+        </div>
+        <div class="divider"></div>
+        <span class="sub">차량 모니터</span>
+        <div class="right">
+          <span id="connection" class="pill">Jetson 확인 중</span
+          ><span class="ip">boong-jetson</span>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="toolbar">
+        <div class="tabs">
+          <button id="live"><i data-i="radio"></i>실시간</button
+          ><button id="history" class="active">
+            <i data-i="clock"></i>주행 기록
+          </button>
+        </div>
+        <div class="tools">
+          <select id="runs" aria-label="주행 기록 선택"></select
+          ><button id="import"><i data-i="file"></i>로그 열기</button
+          ><input hidden id="upload" type="file" accept=".jsonl,.ndjson" />
+        </div>
+      </div>
+      <div class="command">
+        <div class="controlState">
+          <strong id="driveStatus">차량 확인 중</strong>
+          <div id="reason">Jetson 연결 대기</div>
+        </div>
+        <div class="driveBtns">
+          <button id="reset" hidden>정지 해제</button
+          ><button id="start" disabled>▶　주행 시작</button
+          ><button id="stop"><span>■</span> 비상정지</button>
+        </div>
+      </div>
+      <dialog id="confirm">
+        <h2>실제 차량 주행 시작</h2>
+        <p>
+          확인 즉시 FTG 자율주행을 시작합니다. 최고 속도는 0.35 m/s이며 자동
+          제동이 켜집니다.
+        </p>
+        <p>
+          주변에 사람이 없는지 확인하고 조이스틱 B 버튼을 준비하세요. 브라우저를
+          닫거나 탭을 전환하면 정지합니다.
+        </p>
+        <div class="driveBtns">
+          <button id="cancel" autofocus>취소</button
+          ><button id="go">확인 후 출발</button>
+        </div>
+      </dialog>
+      <div id="error" role="alert" hidden></div>
+      <div class="layout">
+        <section class="panel map">
+          <div class="title">
+            <h2><i data-i="layers"></i>LiDAR 맵</h2>
+            <select id="maps" aria-label="지도 선택"></select>
+          </div>
+          <div id="stage">
+            <canvas
+              id="map"
+              aria-label="저장 지도 또는 차량 중심 LiDAR 스캔"
+            ></canvas>
+            <div id="tag"></div>
+            <div id="zooms">
+              <button id="plus" title="확대">+</button
+              ><button id="minus" title="축소">−</button
+              ><button id="center" title="화면 맞춤">
+                <i data-i="focus"></i>
+              </button>
+            </div>
+            <span id="scale"></span>
+            <div id="empty"></div>
+            <span id="pos"></span>
+          </div>
+          <div id="legend"></div>
+        </section>
+        <section class="panel stats">
+          <div class="title">
+            <h2><i data-i="pulse"></i>차량 상태</h2>
+            <span id="stamp"></span>
+          </div>
+          <div id="metrics"></div>
+          <div id="diagnosis"></div>
+        </section>
+      </div>
+      <section class="panel trend">
+        <div class="title">
+          <h2><i data-i="chart"></i>주행 데이터</h2>
+          <div id="chartKey"></div>
+          <select id="series" aria-label="그래프 항목">
+            <option value="rpm">모터 회전수</option>
+            <option value="amps">전류</option>
+            <option value="duty">듀티비</option>
+            <option value="voltage">배터리 전압</option>
+            <option value="speed">속도 명령</option>
+          </select>
+        </div>
+        <div id="graph">
+          <canvas id="plot" aria-label="시간별 주행 데이터"></canvas>
+        </div>
+        <div id="playback">
+          <button id="play" title="재생 또는 일시정지">
+            <i data-i="play"></i></button
+          ><span id="counter"></span
+          ><input
+            type="range"
+            step="any"
+            id="cursor"
+            min="0"
+            max="10"
+            aria-label="기록 탐색"
+          /><select aria-label="재생 속도" id="rate">
+            <option>0.5×</option>
+            <option selected>1×</option>
+            <option>2×</option>
+          </select>
+        </div>
+        <div id="events"></div>
+        <div id="note"></div>
+      </section>
+      <section class="panel sensors">
+        <div class="title">
+          <h2><i data-i="radio"></i>장치 및 제어 신호</h2>
+          <span id="mode"></span>
+        </div>
+        <div id="signals"></div>
+      </section>
+      <footer>
+        TRIA LAB　 /　 RoboRacer<span
+          >비상정지 단축키 · Space　 /　 조이스틱 B</span
+        >
+      </footer>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
